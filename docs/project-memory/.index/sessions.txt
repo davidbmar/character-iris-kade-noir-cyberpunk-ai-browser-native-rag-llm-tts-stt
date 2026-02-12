@@ -1,0 +1,4 @@
+S-2026-02-10-1000-four-lane-rag | 2026-02-10 | Four-Lane RAG Pipeline Refactor
+S-2026-02-10-1600-bug-fixes-round2 | 2026-02-10 | Bug Fixes Round 2 — Greeting, Dialogue Dump, Length Budget
+S-2026-02-11-1000-prompt-contract | 2026-02-11 | LLM Prompt Contract — Memory Notes Framing
+S-2026-02-11-1400-fsm-streaming-tts | 2026-02-11 | FSM Turn Management + Streaming TTS + Adaptive Bias

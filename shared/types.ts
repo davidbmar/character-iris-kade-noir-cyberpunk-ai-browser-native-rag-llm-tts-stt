@@ -46,11 +46,15 @@ export interface SearchResult {
 /** Messages from main thread → search worker */
 export type WorkerRequest =
   | { type: 'init'; artifactsUrl: string }
-  | { type: 'search'; query: string; topK: number; requestId: string };
+  | { type: 'search'; query: string; topK: number; requestId: string }
+  | { type: 'embedBatch'; texts: string[]; requestId: string }
+  | { type: 'embedQuery'; text: string; requestId: string };
 
 /** Messages from search worker → main thread */
 export type WorkerResponse =
   | { type: 'ready' }
   | { type: 'results'; results: SearchResult[]; requestId: string; latency: { embedMs: number; searchMs: number } }
   | { type: 'error'; message: string; requestId?: string }
-  | { type: 'progress'; message: string };
+  | { type: 'progress'; message: string }
+  | { type: 'embedBatchResult'; embeddings: ArrayBuffer; dim: number; count: number; requestId: string }
+  | { type: 'embedQueryResult'; embedding: ArrayBuffer; dim: number; requestId: string };

@@ -15,7 +15,7 @@ let currentDevice: string = 'unknown';
 async function detectDevice(): Promise<'webgpu' | 'wasm'> {
   if (typeof navigator !== 'undefined' && 'gpu' in navigator) {
     try {
-      const adapter = await navigator.gpu.requestAdapter();
+      const adapter = await (navigator as any).gpu.requestAdapter();
       if (adapter) return 'webgpu';
     } catch {
       // WebGPU not usable
@@ -37,10 +37,11 @@ export async function initEmbedder(
   onProgress?.(`Using device: ${device}`);
   onProgress?.(`Loading model: ${modelName}...`);
 
-  extractor = await pipeline('feature-extraction', modelName, {
+  const pipelineFn = pipeline as any;
+  extractor = await pipelineFn('feature-extraction', modelName, {
     device,
     dtype: device === 'webgpu' ? 'fp32' : 'q8',
-  } as any);
+  });
 
   onProgress?.('Embedding model ready');
   return device;

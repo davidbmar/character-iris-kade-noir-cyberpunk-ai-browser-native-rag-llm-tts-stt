@@ -1,0 +1,29 @@
+[
+  {
+    "sessionId": "S-2026-02-10-1000-four-lane-rag",
+    "title": "Four-Lane RAG Pipeline Refactor",
+    "date": "2026-02-10",
+    "file": "S-2026-02-10-1000-four-lane-rag.md"
+  }
+,
+  {
+    "sessionId": "S-2026-02-10-1600-bug-fixes-round2",
+    "title": "Bug Fixes Round 2 — Greeting, Dialogue Dump, Length Budget",
+    "date": "2026-02-10",
+    "file": "S-2026-02-10-1600-bug-fixes-round2.md"
+  }
+,
+  {
+    "sessionId": "S-2026-02-11-1000-prompt-contract",
+    "title": "LLM Prompt Contract — Memory Notes Framing",
+    "date": "2026-02-11",
+    "file": "S-2026-02-11-1000-prompt-contract.md"
+  }
+,
+  {
+    "sessionId": "S-2026-02-11-1400-fsm-streaming-tts",
+    "title": "FSM Turn Management + Streaming TTS + Adaptive Bias",
+    "date": "2026-02-11",
+    "file": "S-2026-02-11-1400-fsm-streaming-tts.md"
+  }
+]

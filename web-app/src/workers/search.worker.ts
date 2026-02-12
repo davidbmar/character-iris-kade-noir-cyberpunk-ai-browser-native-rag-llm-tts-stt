@@ -87,6 +87,42 @@ async function handleSearch(query: string, topK: number, requestId: string) {
   }
 }
 
+async function handleEmbedBatch(texts: string[], requestId: string) {
+  try {
+    const dim = 384;
+    const buffer = new Float32Array(texts.length * dim);
+
+    for (let i = 0; i < texts.length; i++) {
+      const vec = await embedQuery(texts[i]);
+      buffer.set(vec, i * dim);
+    }
+
+    post({
+      type: 'embedBatchResult',
+      embeddings: buffer.buffer,
+      dim,
+      count: texts.length,
+      requestId,
+    } as WorkerResponse);
+  } catch (err) {
+    post({ type: 'error', message: `Embed batch failed: ${(err as Error).message}`, requestId });
+  }
+}
+
+async function handleEmbedQuery(text: string, requestId: string) {
+  try {
+    const vec = await embedQuery(text);
+    post({
+      type: 'embedQueryResult',
+      embedding: vec.buffer,
+      dim: vec.length,
+      requestId,
+    } as WorkerResponse);
+  } catch (err) {
+    post({ type: 'error', message: `Embed query failed: ${(err as Error).message}`, requestId });
+  }
+}
+
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {
   const msg = event.data;
   switch (msg.type) {
@@ -95,6 +131,12 @@ self.onmessage = (event: MessageEvent<WorkerRequest>) => {
       break;
     case 'search':
       handleSearch(msg.query, msg.topK, msg.requestId);
+      break;
+    case 'embedBatch':
+      handleEmbedBatch(msg.texts, msg.requestId);
+      break;
+    case 'embedQuery':
+      handleEmbedQuery(msg.text, msg.requestId);
       break;
   }
 };
